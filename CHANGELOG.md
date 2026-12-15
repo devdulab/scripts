@@ -28,6 +28,8 @@
   lateral no SEI e no SCDP, marca e atualização automática.
 
 ## Comparador de Faturas
+- 2.0.3 — seguro só casa com seguro e bilhete só com bilhete (pela coluna Tipo do SCDP e pelo tipo da fatura); número
+  do bilhete com barra no SCDP ou com separador na fatura também é reconhecido; aviso quando a planilha vem sem a coluna Tipo.
 - 2.0.2 — casamento com a planilha do SCDP corrigido: bilhete escrito com hífen (235-…), nº do seguro com outros
   separadores e PCDP com zero a menos agora são reconhecidos; bilhete cobrado junto com o seguinte na fatura (ida e volta)
   é somado; o relatório aponta bilhete em duplicidade e RAV igual à taxa no SCDP.
@@ -148,6 +150,9 @@
   continuam valendo. Desinstale o antigo no Tampermonkey, senão as duas janelinhas aparecem juntas.
 
 ## Conferência de Hospedagem
+- 1.2.0 — leitura do extrato digitalizado cerca de 3× mais rápida (de ~21 s para ~6 s por página no teste) e com menos
+  erros nas colunas curtas (SGL/DBL, apto): motor de OCR mais rápido e outro modelo do idioma português. Na primeira
+  leitura depois de atualizar, o idioma é baixado de novo (~1,9 MB).
 - 1.1.0 — Config. → "Exportar a conferência" salva tudo (processos, faturas, tabelas dos extratos, documentos e
   situações) num arquivo .json, e "Importar conferência" carrega o arquivo de volta para ajustar depois, sem digitar de novo.
 - 1.0.0 — primeira versão publicada. Faturas de hotel com nº, hotel e valor; leitura inicial da tabela do extrato em PDF no
