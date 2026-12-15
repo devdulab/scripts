@@ -188,6 +188,10 @@
   abas na lateral, marca e atualização automática. Emissão e reforço de SF no SIAFI e despacho de devolução no SEI.
 
 ## Prestação de Contas Suprimento
+- 1.2.0 — centro de custo do Detacustos por UG e por suprido (tabela na Config.: para a UG, um centro de custo; se o
+  suprido tiver linha, vale o dele); material permanente (4.4.90.52) detalhado com SPE023/SPN023 e a classificação
+  1.2.3.1.1.01.20 e anulado com ASP003; processo sem detalhamento (nº do processo no lugar do PDF): o valor todo das NEs
+  vai para a anulação.
 - 1.1.0 — o despacho final volta a ser gravado no SEI depois da mudança do editor do SEI (SEI 5), que dava
   "Endereço de salvamento do editor não encontrado"; o editor antigo continua funcionando.
 - 1.0.0 — primeira versão publicada (antes de uso interno, até a 0.7.3). Lê no SEI o relatório "Despesas do Servidor

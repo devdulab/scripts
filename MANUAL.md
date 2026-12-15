@@ -265,7 +265,10 @@ incluído no processo do SEI.
 **Passo a passo:**
 1. No SEI, lingueta **PC** → aba **Prestação de contas**: informe o nº SEI do PDF, um por linha (opcional: o 2º nº é o
    despacho de devolução), e clique em **Ler do SEI**. Também dá para carregar o PDF do computador.
-2. Confira cada cartão: SF e UG (editáveis), centro de custo, devolução por NE e a VPD de natureza nova, se pedir.
+   **Processo sem detalhamento** (nada gasto): informe o **nº do processo** no lugar do nº do PDF; no cartão, digite a
+   devolução por GRU (se houver) e o mês de referência do despacho. O valor todo das NEs vai para a anulação.
+2. Confira cada cartão: SF e UG (editáveis), centro de custo (o cartão mostra de onde veio: suprido, UG ou padrão),
+   devolução por NE e a VPD de natureza nova, se pedir.
 3. **Enviar para o SIAFI**.
 4. No SIAFI, lingueta **PC** → **Lançar no SIAFI**. Em **modo teste** (padrão), o script para antes de registrar.
 5. De volta ao SEI: **Consultar saldo das NEs no Contratos** e depois **Anular NEs no Contratos**.
@@ -274,6 +277,9 @@ incluído no processo do SEI.
 **Cuidados:**
 - A NE só é anulada se o saldo no Contratos for igual ao valor a anular.
 - A tabela de VPD aprende com os lançamentos: a natureza nova digitada no cartão entra na tabela quando o SIAFI aceita.
+- Config.: tabela **UG / suprido / centro de custo** (o do suprido vale sobre o da UG; suprido com o nome como no
+  relatório) e as **situações do material permanente (4.4.90.52)**: SPE023/SPN023, a classificação 1.2.3.1.1.01.20 e
+  a anulação ASP003 já vêm preenchidas.
 - Registro sem resposta: confira no SIAFI antes de tentar de novo.
 
 ---
