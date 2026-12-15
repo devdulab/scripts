@@ -28,6 +28,8 @@
   lateral no SEI e no SCDP, marca e atualização automática.
 
 ## Comparador de Faturas
+- 2.0.4 — o número da fatura (e emissão, valor e vencimento) volta a aparecer quando o PDF quebra a data da capa, como
+  na fatura de seguro.
 - 2.0.3 — seguro só casa com seguro e bilhete só com bilhete (pela coluna Tipo do SCDP e pelo tipo da fatura); número
   do bilhete com barra no SCDP ou com separador na fatura também é reconhecido; aviso quando a planilha vem sem a coluna Tipo.
 - 2.0.2 — casamento com a planilha do SCDP corrigido: bilhete escrito com hífen (235-…), nº do seguro com outros
