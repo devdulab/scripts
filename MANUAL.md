@@ -277,8 +277,8 @@ incluído no processo do SEI.
 **Cuidados:**
 - A NE só é anulada se o saldo no Contratos for igual ao valor a anular.
 - A tabela de VPD aprende com os lançamentos: a natureza nova digitada no cartão entra na tabela quando o SIAFI aceita.
-- Config.: tabela **UG / suprido / centro de custo** (o do suprido vale sobre o da UG; suprido com o nome como no
-  relatório) e as **situações do material permanente (4.4.90.52)**: SPE023/SPN023, a classificação 1.2.3.1.1.01.20 e
+- Config.: tabela **UG / suprido / centro de custo / SIORG** (o do suprido vale sobre o da UG; suprido com o nome como
+  no relatório; o SIORG da linha vai junto com o centro de custo para o Detacustos) e as **situações do material permanente (4.4.90.52)**: SPE023/SPN023, a classificação 1.2.3.1.1.01.20 e
   a anulação ASP003 já vêm preenchidas.
 - Registro sem resposta: confira no SIAFI antes de tentar de novo.
 

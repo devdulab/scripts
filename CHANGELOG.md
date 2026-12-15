@@ -188,6 +188,8 @@
   abas na lateral, marca e atualização automática. Emissão e reforço de SF no SIAFI e despacho de devolução no SEI.
 
 ## Prestação de Contas Suprimento
+- 1.2.1 — SIORG do Detacustos junto com o centro de custo: coluna SIORG na tabela UG / suprido / centro de custo,
+  campo no cartão e SIORG padrão na Config. (sem ele, o do documento no SIAFI).
 - 1.2.0 — centro de custo do Detacustos por UG e por suprido (tabela na Config.: para a UG, um centro de custo; se o
   suprido tiver linha, vale o dele); material permanente (4.4.90.52) detalhado com SPE023/SPN023 e a classificação
   1.2.3.1.1.01.20 e anulado com ASP003; processo sem detalhamento (nº do processo no lugar do PDF): o valor todo das NEs
