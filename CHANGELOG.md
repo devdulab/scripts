@@ -139,6 +139,8 @@
   registrar.
 
 ## Tributos Pendentes SECOM
+- 1.3.0 — fornecedor do Simples só aparece na janelinha se for de DF, Salvador, Manaus ou Fortaleza (pelo cadastro) e o
+  nome não tiver rádio, revista, televisão/TV ou jornal. Sem cadastro carregado, ou CNPJ fora do cadastro, continua aparecendo.
 - 1.2.0 — a janelinha pode ser arrastada pela faixa do título e fica no lugar escolhido; duplo clique volta ao canto
   inferior esquerdo.
 - 1.1.0 — a janelinha mostra o nº da nota da agência de cada pendente ("NF agência …"), lido da página da nota.

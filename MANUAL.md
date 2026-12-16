@@ -495,8 +495,9 @@ fornecedor (DF, Salvador, Manaus e Fortaleza em vermelho).
    atenção (CNPJs de DF, Salvador, Manaus e Fortaleza).
 3. Cada pendente mostra, ao lado do nome, o **nº da nota da agência** (lido da página da nota) e, embaixo, o valor lido
    do PDF e a página (📄 abre o anexo). Clique no nome para ir até a linha.
-4. Marque os tributos na tela. A linha sai da janelinha quando a observação é Isento, quando é Simples de rádio, TV ou
-   revista, ou quando "não cobra alíquota" é marcado. O **✓** tira da lista à mão (**mostrar de novo** desfaz).
+4. Marque os tributos na tela. A linha sai da janelinha quando a observação é Isento, quando é Simples de rádio,
+   revista, televisão/TV ou jornal, quando é Simples de fora de DF, Salvador, Manaus e Fortaleza (pelo cadastro carregado), ou
+   quando "não cobra alíquota" é marcado. Sem cadastro, ou com CNPJ fora do cadastro, o Simples continua na lista. O **✓** tira da lista à mão (**mostrar de novo** desfaz).
 
 **Cuidados:**
 - Notas em imagem (por exemplo, geradas por "Microsoft Print to PDF") não são lidas: abra o anexo pelo 📄.
