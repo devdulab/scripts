@@ -41,6 +41,7 @@ Guia rápido de cada script: **para que serve**, **o que deixar aberto antes de 
 | [Prazo pelo Termo de Recebimento](#prazo-pelo-termo-de-recebimento) | PT | SEI, no Controle de Processos | — |
 | [Conferência GEROP](#conferência-gerop) | CG | SIAFI, na transação GEROP | Consulta Optantes (Receita) e SEI |
 | [NPs Pendentes](#nps-pendentes) | NP | SIAFI, na transação CONDH | — |
+| [Inclui Nota de Empenho](#inclui-nota-de-empenho) | NE | SEI, no processo (para anotar) | SIAFI (para buscar os PDFs) |
 | [Apropria Folha de Pagamento](#apropria-folha-de-pagamento) | FP | SIAFI | — |
 | [Tributos Pendentes SECOM](#tributos-pendentes-secom) | TP | SECOMWEB, no memorando → Informar alíquotas | — (arquivo do cadastro no computador) |
 | [Reinf Envio em Lote](#reinf-envio-em-lote) | RE | e-CAC (página inicial) e depois o Reinf Web | Assinador SERPRO |
@@ -432,6 +433,32 @@ relatório das que têm **pagamento pendente**: favorecido não pago por inteiro
 **Cuidados:**
 - Trabalhe no SIAFI com o **relatório baixado**, em outra aba: mexer na tela usada pela consulta derruba a sessão.
 - Nas rodadas seguintes, só as NPs alteradas são relidas. **Ler tudo de novo** ignora essa memória.
+
+### Inclui Nota de Empenho
+
+**Para que serve:** imprime a nota de empenho na CONNE do SIAFI e inclui o PDF no processo do SEI, no documento externo
+que você já abriu ou num documento externo novo.
+
+**Abra antes:** o **SEI**, no processo, para anotar. Depois (pode ser dias depois), o **SIAFI**, em qualquer tela, para
+buscar os PDFs.
+
+**Passo a passo:**
+1. No SEI, com o processo aberto: lingueta **NE** → aba **Empenhos** → **Capturar** (pega o número do processo).
+2. Informe a **nota de empenho** (2026NE001256 ou 26NE1256), a **UG emitente** e, se já abriu um documento externo
+   para o PDF, o **número SEI** desse documento → **+ Anotar**. Para outra NE do mesmo processo, digite só a NE (e o
+   documento) e anote de novo: cada NE vira um documento.
+3. Quando as NEs estiverem prontas, no SIAFI: lingueta **NE** → **▶ Buscar PDFs no SIAFI**. O script consulta cada NE
+   pela UG emitente (sem trocar de UG) e guarda o PDF.
+4. De volta ao SEI: **▶ Incluir no SEI**. Com documento informado, o PDF entra nele; sem, o script cria um documento
+   externo **Nota de Empenho** (número 26NE1256, data de emissão da NE, nato-digital, público).
+
+**Cuidados:**
+- NE ainda sem assinatura do ordenador de despesa e do gestor financeiro fica **aguardando** e entra na próxima busca
+  (dá para mudar na **Config.**).
+- Se o processo já tem um documento com aquela NE, o script não cria outro: a linha fica **conferir**. Informe o número
+  do documento e use ↺, ou marque ✔ se já estiver certo.
+- Documento informado que já tem arquivo não é alterado (o script avisa).
+- A lista é a mesma no SEI e no SIAFI, e fica guardada no navegador. **Limpar incluídos** tira as já incluídas.
 
 ### Apropria Folha de Pagamento
 

@@ -97,6 +97,13 @@
   No SEI, gera o Termo de Conformidade de cada processo com as OPs conferidas: UG, documentos de pagamento (DIROF) que
   citam a NP, extrato do SIAFI e apontamentos, no bloco de assinatura e com o nome da Config. de cada operador.
 
+## Inclui Nota de Empenho
+- 1.0.2 — primeira versão publicada: no SEI, anote o processo, a NE e a UG emitente (e, se houver, o documento externo
+  já aberto para o PDF); no SIAFI, o script imprime cada NE na CONNE pela UG emitente, sem trocar de UG (NE ainda sem
+  assinatura fica para depois); de volta ao SEI, inclui o PDF no documento indicado ou num documento externo novo
+  (Nota de Empenho, nº 26NE1256, data de emissão, nato-digital, público), sem criar dois para a mesma NE. Documentos em
+  pastas fechadas (processos com vários volumes) são achados pelo próprio número SEI.
+
 ## NPs Pendentes
 - 1.0.0 — primeira versão publicada: no CONDH do SIAFI, lê as NPs pendentes de realização da UG (o ano atual e os 5
   anteriores) e gera o relatório das que têm pagamento pendente (favorecido não pago por inteiro ou sem favorecido), em
