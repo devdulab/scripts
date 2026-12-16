@@ -98,6 +98,12 @@
   citam a NP, extrato do SIAFI e apontamentos, no bloco de assinatura e com o nome da Config. de cada operador.
 
 ## Inclui Nota de Empenho
+- 1.1.0 — tudo pela aba do SEI: o botão **▶ Processar** busca os PDFs (SIAFI e Contratos, com as sessões abertas em
+  outras abas) e inclui no SEI. Nova marca **Contrato tipo empenho**: para essas NEs, no Contratos.gov.br, o script
+  define a minuta como substitutivo de contrato (se ainda não for), gera o PDF e converte a NE em contrato (Criar
+  Contratos do tipo Empenho), com a troca de UG no Contratos quando preciso e a volta à UG de antes. PDF que não sai
+  (NE ainda não assinada) deixa a NE aguardando para o próximo ▶ Processar; NE que não está na lista de conversão
+  aparece como "empenho não encontrado". O botão do SIAFI continua como alternativa para as demais NEs.
 - 1.0.2 — primeira versão publicada: no SEI, anote o processo, a NE e a UG emitente (e, se houver, o documento externo
   já aberto para o PDF); no SIAFI, o script imprime cada NE na CONNE pela UG emitente, sem trocar de UG (NE ainda sem
   assinatura fica para depois); de volta ao SEI, inclui o PDF no documento indicado ou num documento externo novo

@@ -41,7 +41,7 @@ Guia rápido de cada script: **para que serve**, **o que deixar aberto antes de 
 | [Prazo pelo Termo de Recebimento](#prazo-pelo-termo-de-recebimento) | PT | SEI, no Controle de Processos | — |
 | [Conferência GEROP](#conferência-gerop) | CG | SIAFI, na transação GEROP | Consulta Optantes (Receita) e SEI |
 | [NPs Pendentes](#nps-pendentes) | NP | SIAFI, na transação CONDH | — |
-| [Inclui Nota de Empenho](#inclui-nota-de-empenho) | NE | SEI, no processo (para anotar) | SIAFI (para buscar os PDFs) |
+| [Inclui Nota de Empenho](#inclui-nota-de-empenho) | NE | SEI, no processo | SIAFI (CONNE) e Contratos logados em outras abas |
 | [Apropria Folha de Pagamento](#apropria-folha-de-pagamento) | FP | SIAFI | — |
 | [Tributos Pendentes SECOM](#tributos-pendentes-secom) | TP | SECOMWEB, no memorando → Informar alíquotas | — (arquivo do cadastro no computador) |
 | [Reinf Envio em Lote](#reinf-envio-em-lote) | RE | e-CAC (página inicial) e depois o Reinf Web | Assinador SERPRO |
@@ -437,20 +437,27 @@ relatório das que têm **pagamento pendente**: favorecido não pago por inteiro
 ### Inclui Nota de Empenho
 
 **Para que serve:** imprime a nota de empenho na CONNE do SIAFI e inclui o PDF no processo do SEI, no documento externo
-que você já abriu ou num documento externo novo.
+que você já abriu ou num documento externo novo. Para NE de **contrato tipo empenho**, gera o PDF no Contratos.gov.br e
+converte a NE em contrato.
 
-**Abra antes:** o **SEI**, no processo, para anotar. Depois (pode ser dias depois), o **SIAFI**, em qualquer tela, para
-buscar os PDFs.
+**Abra antes:** o **SEI**, no processo. Para processar, deixe o **SIAFI** (entre uma vez na CONNE) e o **Contratos**
+logados em outras abas: o script usa essas sessões, sem você trocar de aba.
 
 **Passo a passo:**
 1. No SEI, com o processo aberto: lingueta **NE** → aba **Empenhos** → **Capturar** (pega o número do processo).
 2. Informe a **nota de empenho** (2026NE001256 ou 26NE1256), a **UG emitente** e, se já abriu um documento externo
    para o PDF, o **número SEI** desse documento → **+ Anotar**. Para outra NE do mesmo processo, digite só a NE (e o
-   documento) e anote de novo: cada NE vira um documento.
-3. Quando as NEs estiverem prontas, no SIAFI: lingueta **NE** → **▶ Buscar PDFs no SIAFI**. O script consulta cada NE
-   pela UG emitente (sem trocar de UG) e guarda o PDF.
-4. De volta ao SEI: **▶ Incluir no SEI**. Com documento informado, o PDF entra nele; sem, o script cria um documento
-   externo **Nota de Empenho** (número 26NE1256, data de emissão da NE, nato-digital, público).
+   documento) e anote de novo: cada NE vira um documento. Se a NE for de **contrato tipo empenho**, marque a caixa antes
+   de anotar.
+3. Quando as NEs estiverem assinadas (pode ser dias depois), no SEI: **▶ Processar**. O script:
+   - contrato tipo empenho: no Contratos, muda para a UG da NE (se preciso), define a minuta como **substitutivo de
+     contrato** (se ainda não for), gera o PDF da minuta e converte a NE em contrato (Criar Contratos do tipo Empenho);
+     no fim, volta o Contratos para a UG de antes;
+   - demais NEs: consulta cada uma na CONNE do SIAFI pela UG emitente (sem trocar de UG) e imprime;
+   - inclui os PDFs no SEI: com documento informado, o PDF entra nele; sem, o script cria um documento externo
+     **Nota de Empenho** (número 26NE1256, data de emissão da NE, nato-digital, público).
+4. Alternativa para as NEs que não são de contrato: no SIAFI, lingueta **NE** → **▶ Buscar PDFs no SIAFI**; depois
+   **▶ Processar** no SEI.
 
 **Cuidados:**
 - NE ainda sem assinatura do ordenador de despesa e do gestor financeiro fica **aguardando** e entra na próxima busca
@@ -458,6 +465,10 @@ buscar os PDFs.
 - Se o processo já tem um documento com aquela NE, o script não cria outro: a linha fica **conferir**. Informe o número
   do documento e use ↺, ou marque ✔ se já estiver certo.
 - Documento informado que já tem arquivo não é alterado (o script avisa).
+- Contrato tipo empenho: se o Contratos não gerar o PDF, é porque a NE ainda não foi assinada: a linha fica
+  **aguardando assinatura** e o próximo ▶ Processar tenta de novo (sem converter antes). Se a NE não estiver na lista de conversão do Contratos, a linha fica
+  com erro **empenho não encontrado** (o PDF já gerado fica guardado; ↺ refaz). NE já convertida não é convertida de novo.
+- Na primeira vez, o Tampermonkey pede licença para o script acessar o SIAFI e o Contratos: escolha **Sempre permitir**.
 - A lista é a mesma no SEI e no SIAFI, e fica guardada no navegador. **Limpar incluídos** tira as já incluídas.
 
 ### Apropria Folha de Pagamento
