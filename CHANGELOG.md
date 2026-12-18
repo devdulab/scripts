@@ -179,6 +179,8 @@
   Divergente, Não encontrado, Outro); listas com e sem nomes, com todos os processos, para colar no SEI.
 
 ## Empenho Suprimento
+- 1.3.1 — se o Contratos.gov.br mudar o endereço de uma consulta (tirando o "/api/", como fez com a lista de itens em
+  18/12/2026), o script acha o endereço novo sozinho em vez de parar com erro 404.
 - 1.3.0 — o despacho de retorno volta a ser gravado no SEI depois da mudança do editor do SEI (SEI 5), que dava
   "Endereço de salvamento do editor não encontrado"; o editor antigo continua funcionando.
 - 1.2.1 — corrige "Documento … não está na árvore do processo": o documento é achado pelo número SEI mesmo dentro
@@ -205,6 +207,8 @@
   abas na lateral, marca e atualização automática. Emissão e reforço de SF no SIAFI e despacho de devolução no SEI.
 
 ## Prestação de Contas Suprimento
+- 1.2.2 — se o Contratos.gov.br mudar o endereço de uma consulta (tirando o "/api/", como fez com a lista de itens em
+  18/12/2026), o script acha o endereço novo sozinho em vez de parar com erro 404.
 - 1.2.1 — SIORG do Detacustos junto com o centro de custo: coluna SIORG na tabela UG / suprido / centro de custo,
   campo no cartão e SIORG padrão na Config. (sem ele, o do documento no SIAFI).
 - 1.2.0 — centro de custo do Detacustos por UG e por suprido (tabela na Config.: para a UG, um centro de custo; se o
@@ -225,6 +229,10 @@
   uso) ou informado no painel, e planilhas com estabelecimento de outro CNPJ ficam bloqueadas com alerta.
 
 ## Instrumento de Cobrança (Planilha)
+- 1.3.0 — botão **⏹ Parar** durante o envio: a nota em andamento termina e as seguintes não são processadas.
+- 1.2.3 — volta a cadastrar: a
+  lista de itens do contrato mudou de endereço no Contratos.gov.br (todas as notas davam "HTTP 404 em
+  /api/listaitensparainstrumentocobranca"); se outras consultas mudarem do mesmo jeito, o script acha o endereço novo sozinho.
 - 1.2.2 — empenho de cada nota buscado pelo número, como a tela do Contratos faz, em vez de ler a lista inteira de
   empenhos do contrato (que dava "HTTP 403" nos contratos com muitos empenhos); se o Contratos bloquear o acesso (403),
   o envio para e pede para recarregar a página.
@@ -244,6 +252,10 @@
   padrão com abas na lateral, marca e atualização automática.
 
 ## Instrumento de Cobrança (Gercont)
+- 1.2.0 — botão **⏹ Parar** durante o envio: a nota em andamento termina e as seguintes não são processadas.
+- 1.1.3 — volta a cadastrar: a
+  lista de itens do contrato mudou de endereço no Contratos.gov.br (todas as notas davam "HTTP 404 em
+  /api/listaitensparainstrumentocobranca"); se outras consultas mudarem do mesmo jeito, o script acha o endereço novo sozinho.
 - 1.1.2 — no envio real, lança direto (sem ler antes os instrumentos já lançados: o Contratos recusa número repetido);
   a conferência fica só na simulação. Empenho de cada nota buscado pelo número, como a tela do Contratos faz, em vez
   de ler a lista inteira de empenhos do contrato (que dava "HTTP 403"); se o Contratos bloquear o acesso (403), o envio
@@ -262,6 +274,8 @@
   padrão com abas na lateral no Contratos e no Gercont, marca e atualização automática.
 
 ## Liquidação Contratos SECOM
+- 1.3.0 — botão **☑ Marcar todas da página** (marca também as divergentes, que aparecem na confirmação do lote). A
+  planilha baixada traz também a NP/NS das notas apropriadas pelo script em lotes anteriores, não só as do lote atual.
 - 1.2.0 — documento de pagamento no SEI: volta a ser gravado depois da mudança do editor do SEI (SEI 5), que dava
   "Endereço de salvamento do editor não encontrado" (o editor antigo continua funcionando); quando o SEI recusa a criação, o painel mostra o motivo dado pelo SEI; sem
   texto padrão nem documento modelo, o documento é gerado com o modelo do próprio tipo ("DIROF - Documento de
@@ -274,6 +288,8 @@
   da liquidação, e gera no SEI o documento de pagamento com a NP. Sem tributos e sem dados de pagamento.
 
 ## Liquidação Geral
+- 2.2.1 — se o Contratos.gov.br mudar o endereço de uma consulta (tirando o "/api/", como fez com a lista de itens em
+  18/12/2026), o script acha o endereço novo sozinho em vez de parar com erro 404.
 - 2.2.0 — centro de custo com mais de um empenho: o script clica no "+" uma vez por linha da aba PCO (cada "+" traz
   uma linha) e confere o total; antes, só a 1ª linha entrava e a apropriação parava. Conta de contrato (D) em branco =
   despesa sem contrato: a aba PCO vai com "Tem contrato" = NÃO.

@@ -304,6 +304,7 @@ cliques.
 - Aceita também a planilha de entrada do outro sistema e a converte (**Baixar no formato arquivosecom**, que serve para
   a Liquidação Contratos SECOM).
 - Nota já cadastrada no contrato é pulada. A soma dos empenhos tem de bater com o valor líquido.
+- **⏹ Parar** (aparece durante o envio): a nota em andamento termina e as seguintes não são processadas.
 
 ### Instrumento de Cobrança (Gercont)
 
@@ -322,6 +323,7 @@ tela de instrumentos de cobrança.
 **Cuidados:**
 - Use este **ou** o da planilha, não os dois ativos ao mesmo tempo.
 - Nota com crédito no Gercont é pulada (lançar à mão). A soma dos vínculos tem de bater com a liquidação.
+- **⏹ Parar** (aparece durante o envio): a nota em andamento termina e as seguintes não são processadas.
 
 ### Liquidação Contratos SECOM
 
@@ -334,9 +336,11 @@ da liquidação, e gera no SEI o documento de pagamento com a NP. Sem tributos e
 **Passo a passo:**
 1. Lingueta **LS** → aba **Liquidação**: carregue a planilha da liquidação.
 2. Cada nota da lista ganha uma etiqueta (**confere**, **divergente**, **fora da planilha**, **apropriada**). Marque o lote
-   na **caixinha LS do script**, não na do Contratos.
+   na **caixinha LS do script**, não na do Contratos. **☑ Marcar todas da página** marca de uma vez todas as que podem
+   entrar (também as divergentes); "só as que conferem" deixa as divergentes de fora.
 3. Clique em **▶ Apropriar marcadas** e confirme. Uma nota com erro não para as outras.
-4. No fim, **Baixar planilha** traz a NP/NS de cada nota.
+4. No fim, **Baixar planilha** traz a NP/NS de cada nota na coluna *apropriado*, inclusive as de lotes anteriores
+   apropriados por este script.
 5. Com a aba do SEI aberta, os documentos de pagamento são gerados sozinhos (ou pelo botão **Gerar documentos
    pendentes**).
 
