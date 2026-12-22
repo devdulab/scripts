@@ -207,6 +207,9 @@
   abas na lateral, marca e atualização automática. Emissão e reforço de SF no SIAFI e despacho de devolução no SEI.
 
 ## Prestação de Contas Suprimento
+- 1.2.3 — anulação das NEs no Contratos mais rápida: o script consulta o SIAFI 3 vezes; se a anulação continuar "EM
+  PROCESSAMENTO", avisa e segue para a próxima (o SIAFI conclui depois), e o despacho no SEI já pode ser gerado. Clicar
+  em "Anular" de novo mais tarde confirma a emissão, sem anular duas vezes.
 - 1.2.2 — se o Contratos.gov.br mudar o endereço de uma consulta (tirando o "/api/", como fez com a lista de itens em
   18/12/2026), o script acha o endereço novo sozinho em vez de parar com erro 404.
 - 1.2.1 — SIORG do Detacustos junto com o centro de custo: coluna SIORG na tabela UG / suprido / centro de custo,
