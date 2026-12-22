@@ -269,7 +269,9 @@ incluído no processo do SEI.
    **Processo sem detalhamento** (nada gasto): informe o **nº do processo** no lugar do nº do PDF; no cartão, digite a
    devolução por GRU (se houver) e o mês de referência do despacho. O valor todo das NEs vai para a anulação.
 2. Confira cada cartão: SF e UG (editáveis), centro de custo (o cartão mostra de onde veio: suprido, UG ou padrão),
-   devolução por NE e a VPD de natureza nova, se pedir.
+   devolução por NE e a VPD de natureza nova, se pedir. **Débito** (ISS, GRU de fatura ou outro valor que já saiu do
+   empenho): marque **debitar** na linha da NE e digite o valor – ele sai da anulação no SIAFI e no Contratos e aparece
+   numa linha própria do despacho.
 3. **Enviar para o SIAFI**.
 4. No SIAFI, lingueta **PC** → **Lançar no SIAFI**. Em **modo teste** (padrão), o script para antes de registrar.
 5. De volta ao SEI: **Consultar saldo das NEs no Contratos** e depois **Anular NEs no Contratos**.
@@ -280,7 +282,8 @@ incluído no processo do SEI.
 - A tabela de VPD aprende com os lançamentos: a natureza nova digitada no cartão entra na tabela quando o SIAFI aceita.
 - Config.: tabela **UG / suprido / centro de custo / SIORG** (o do suprido vale sobre o da UG; suprido com o nome como
   no relatório; o SIORG da linha vai junto com o centro de custo para o Detacustos) e as **situações do material permanente (4.4.90.52)**: SPE023/SPN023, a classificação 1.2.3.1.1.01.20 e
-  a anulação ASP003 já vêm preenchidas.
+  a anulação ASP003 já vêm preenchidas. O material permanente não tem centro de custo: só a despesa corrente vai para o
+  Detacustos.
 - Registro sem resposta: confira no SIAFI antes de tentar de novo.
 
 ---

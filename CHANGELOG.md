@@ -207,6 +207,12 @@
   abas na lateral, marca e atualização automática. Emissão e reforço de SF no SIAFI e despacho de devolução no SEI.
 
 ## Prestação de Contas Suprimento
+- 1.3.0 — débito por NE (ISS, GRU de fatura ou outro valor que já saiu do empenho): marcador **debitar** na linha da
+  NE do cartão, com o valor; sai da anulação no SIAFI (ASP003) e da anulação da NE no Contratos, e o despacho final ganha
+  a linha "Débito (ISS/GRU de fatura/outro)".
+- 1.2.4 — material permanente (4.4.90.52) sem Detacustos: as linhas SPN023 não recebem centro de custo e, com só
+  material permanente no processo, o centro de custo não é pedido e a aba Detacustos não é aberta. A caixa dos números
+  do SEI cresce com as linhas e mostra quantos processos serão lidos (com 5 ou mais, as últimas linhas ficavam escondidas).
 - 1.2.3 — anulação das NEs no Contratos mais rápida: o script consulta o SIAFI 3 vezes; se a anulação continuar "EM
   PROCESSAMENTO", avisa e segue para a próxima (o SIAFI conclui depois), e o despacho no SEI já pode ser gerado. Clicar
   em "Anular" de novo mais tarde confirma a emissão, sem anular duas vezes.
