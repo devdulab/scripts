@@ -152,6 +152,8 @@
   registrar.
 
 ## Tributos Pendentes SECOM
+- 1.3.1 — nota fatura de serviços de comunicação eletrônica (rádio e TV): lê o "Valor total NFF" em vez do "Valor bruto",
+  que é o valor antes do desconto da agência. Os valores já lidos são descartados e os PDFs, lidos de novo.
 - 1.3.0 — fornecedor do Simples só aparece na janelinha se for de DF, Salvador, Manaus ou Fortaleza (pelo cadastro) e o
   nome não tiver rádio, revista, televisão/TV ou jornal. Sem cadastro carregado, ou CNPJ fora do cadastro, continua aparecendo.
 - 1.2.0 — a janelinha pode ser arrastada pela faixa do título e fica no lugar escolhido; duplo clique volta ao canto
