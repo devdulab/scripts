@@ -197,6 +197,8 @@
   de retorno e bloco de assinatura.
 
 ## Concessão Suprimento
+- 1.4.1 — o CPF do despacho de retorno do empenho é lido também quando foi digitado à mão ("no CPF: ...", com espaço no
+  número); antes o credor do SF virava a UG. Se o despacho cita um CPF que não dá para ler, a concessão fica com erro.
 - 1.4.0 — o despacho de devolução volta a ser gravado no SEI depois da mudança do editor do SEI (SEI 5), que dava
   "Endereço de salvamento do editor não encontrado"; o editor antigo continua funcionando.
 - 1.3.0 — cada concessão tem a caixinha "enviar" (com marcar/desmarcar todas): a desmarcada fica fora da fila; "Limpar" no SEI limpa também a fila do SIAFI; no painel do SIAFI, ✕ para tirar um SF da fila e botão "Limpar fila".
