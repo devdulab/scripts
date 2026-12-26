@@ -495,7 +495,8 @@ Despesa a Anular pela tabela de correlações e lança o documento FL no SIAFI.
 3. Preencha os Dados Básicos (processo, datas) e clique em **Lançar no SIAFI**. Em **modo teste** (padrão), o script
    para antes do 1º registro.
 4. O lançamento vai em registros sucessivos: primeiro toda a PCO (até 40 linhas por registro), depois a Despesa a
-   Anular, cada um com o Detacustos.
+   Anular (até 15), cada um com o Detacustos. Se o SIAFI recusar por passar de 100 linhas de contabilização (ER0896), o
+   script divide a rodada em duas: clique em **Refazer a rodada**.
 5. Nas pausas, corrija no SIAFI o que o painel pedir e clique em **Continuar**.
 
 **Cuidados:**

@@ -118,6 +118,9 @@
   pelo botão Retornar do SIAFI, sem pesquisar de novo.
 
 ## Apropria Folha de Pagamento
+- 1.5.1 — limite de 100 linhas de contabilização do SIAFI (ER0896): a Despesa a Anular vai em registros de até 15 linhas
+  (eram 25). Se o limite aparecer mesmo assim, o script reconhece que nada foi registrado, divide a rodada em duas e
+  espera o **Refazer a rodada**. **Continuar o FL…** desconta as linhas já registradas, mesmo se o limite mudou.
 - 1.5.0 — **relatório do auxílio moradia** (imprimir ou salvar em PDF): resumo, cada favorecido com nome, matrícula,
   CPF, valor e o FL e a NS da alteração em que entrou, e quem ficou fora do lançamento. Campo **Processo** na aba
   Auxílio moradia; o processo e os CPFs de cada alteração passam a ser guardados.
