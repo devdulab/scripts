@@ -43,6 +43,7 @@ Guia rápido de cada script: **para que serve**, **o que deixar aberto antes de 
 | [NPs Pendentes](#nps-pendentes) | NP | SIAFI, na transação CONDH | — |
 | [Inclui Nota de Empenho](#inclui-nota-de-empenho) | NE | SEI, no processo | SIAFI (CONNE) e Contratos logados em outras abas |
 | [Apropria Folha de Pagamento](#apropria-folha-de-pagamento) | FP | SIAFI | — |
+| [Realização SECOM](#realização-secom) | RS | SIAFI, na transação CONDH | SEI |
 | [Tributos Pendentes SECOM](#tributos-pendentes-secom) | TP | SECOMWEB, no memorando → Informar alíquotas | — (arquivo do cadastro no computador) |
 | [Reinf Envio em Lote](#reinf-envio-em-lote) | RE | e-CAC (página inicial) e depois o Reinf Web | Assinador SERPRO |
 
@@ -523,6 +524,39 @@ Despesa a Anular pela tabela de correlações e lança o documento FL no SIAFI.
    Terminado o lançamento, **Limpar o controle** apaga esse registro.
 6. **📄 Relatório do auxílio moradia (PDF)**: nome, matrícula, CPF, valor e o FL/NS de cada pessoa, com o processo
    (campo **Processo** da aba; vazio = o da folha). Tem CPF: é documento interno.
+
+### Realização SECOM
+
+**Para que serve:** leva o pagamento das notas da SECOM do CONDH até o SEI: inclui os tributos na NP, preenche os dados
+bancários, realiza os compromissos no GERCOMP e completa o documento de pagamento no processo.
+
+**Abra antes:** o **SIAFI**, na tela de pesquisa do **CONDH** (com uma NP aberta o painel não aparece), e o **SEI** logado
+em outra aba, na unidade em que os processos estão abertos.
+
+**Na primeira vez, na Config.:**
+- **Fonte = vinculação de pagamento**, uma por linha. Fonte fora da lista: a NP não é realizada.
+- **Domicílios bancários** dos credores: CNPJ; banco; agência; conta. Ficam só no seu navegador.
+- **ISS dos veículos**: município; código do município; código da receita, para os municípios fora do DF.
+- No painel do SEI: o tipo do documento de pagamento e o nº do bloco de assinatura (sem bloco, o processo não é concluído).
+
+**Passo a passo:**
+1. **Tributos** (se a NP ainda não os tem): lingueta **RS** → aba **Tributos**. Cole a tabela dos honorários, a dos veículos
+   e a do ISS dos veículos (qualquer uma pode faltar), informe as datas e clique em **Lançar tributos**. O script para na
+   primeira NP antes de gravar: confira e clique em **Registrar esta** ou em **Registrar e seguir sem parar**.
+2. Aba **Notas**: cole as notas ou as NPs (2026NP000123) e clique em **1. Buscar NPs**. Só lê.
+3. **2. Dados bancários**: inclui a conta da lista nas NPs que ainda não têm. A NP já preenchida não é alterada, só comparada.
+4. **3. Realizar**: realiza todos os compromissos das NPs marcadas (OP, DARF e DAR). **Gera os pagamentos.**
+5. No SEI, lingueta **RS** → **Preencher no SEI**: completa o documento de pagamento (ou cria um), põe no bloco e conclui o
+   processo. O script não assina.
+
+**Cuidados:**
+- Enquanto o script trabalha, não clique na tela do SIAFI: isso derruba a sessão. No fim ele reabre o CONDH.
+- Comece por **uma NP só** e confira no SIAFI antes de rodar a lista.
+- Lançar os tributos de novo não duplica: ele lê a NP e inclui só o que falta. Se achar um lançamento parecido com outro
+  valor, não mexe e avisa.
+- Honorários 0,00 na tabela = nota só com veículos.
+- Se o SIAFI recusar um recolhedor sem cadastro, o script pausa: faça o cadastro e clique em **Continuar**.
+- **Confira no SIAFI**: a resposta da realização não veio. Veja a NP antes de repetir.
 
 ### Tributos Pendentes SECOM
 

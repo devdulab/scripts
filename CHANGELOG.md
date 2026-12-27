@@ -154,6 +154,12 @@
   depois de 25 de Despesa a Anular, cada um com o centro de custo). Modo teste: preenche o 1º registro e para antes de
   registrar.
 
+## Realização SECOM
+- 1.0.0 — primeira versão pública. Busca as NPs no CONDH pelas notas (documentos de origem) ou pelo número; inclui o DARF e
+  o DAR dos honorários, o DARF dos veículos e um DAR de ISS por veículo, só o que faltar em cada NP; preenche os dados
+  bancários do favorecido; realiza os compromissos no GERCOMP com a vinculação da fonte; e completa no SEI o documento
+  de pagamento, com bloco de assinatura e conclusão do processo.
+
 ## Tributos Pendentes SECOM
 - 1.3.1 — nota fatura de serviços de comunicação eletrônica (rádio e TV): lê o "Valor total NFF" em vez do "Valor bruto",
   que é o valor antes do desconto da agência. Os valores já lidos são descartados e os PDFs, lidos de novo.
