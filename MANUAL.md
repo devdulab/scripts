@@ -279,7 +279,13 @@ incluído no processo do SEI.
 6. **Gerar despachos no SEI**: o despacho final vai para o bloco de assinatura da Config.
 
 **Cuidados:**
-- A NE só é anulada se o saldo no Contratos for igual ao valor a anular.
+- A NE só é anulada se o saldo no Contratos for igual ao valor a anular. Saldo menor (parte já anulada antes no
+  Contratos): o script pergunta e anula o saldo. Saldo maior: erro, confira.
+- Anulação da NE que não deu certo no Contratos: **Gerar despachos no SEI** pergunta se gera assim mesmo (ou, no
+  cartão, o link **gerar sem a anulação**); o despacho sai com o que já existe; a linha "Anulação de Empenhos" leva só as NEs anuladas (**esperar a anulação** desfaz).
+- SF que já tem lançamentos (detalhamento ou anulação feitos pela metade): o script lança só o que falta. Se a Despesa a
+  Anular de uma NE estiver a mais, ele usa **Cancelar Item** na linha e inclui o valor certo. Outros Lançamentos a mais
+  do que o relatório = erro (o script não cancela essas linhas): confira no SIAFI.
 - A tabela de VPD aprende com os lançamentos: a natureza nova digitada no cartão entra na tabela quando o SIAFI aceita.
 - Config.: tabela **UG / suprido / centro de custo / SIORG** (o do suprido vale sobre o da UG; suprido com o nome como
   no relatório; o SIORG da linha vai junto com o centro de custo para o Detacustos) e as **situações do material permanente (4.4.90.52)**: SPE023/SPN023, a classificação 1.2.3.1.1.01.20 e

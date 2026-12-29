@@ -220,6 +220,15 @@
   abas na lateral, marca e atualização automática. Emissão e reforço de SF no SIAFI e despacho de devolução no SEI.
 
 ## Prestação de Contas Suprimento
+- 1.5.2 — correção: SF com os Outros Lançamentos já completos parava com "Botão desabilitado: abaDespesaAnularId" (a
+  aba já estava aberta).
+- 1.5.1 — o botão **Gerar despachos no SEI** pergunta se gera o despacho dos processos com NE não anulada no Contratos.
+- 1.5.0 — despacho final sem esperar a anulação no Contratos: link **gerar sem a anulação** no cartão; a linha
+  "Anulação de Empenhos" leva só as NEs anuladas (as outras ficam para preencher à mão).
+- 1.4.0 — SF com o detalhamento ou a anulação feitos pela metade: o script lê o que já está nos Outros Lançamentos e na
+  Despesa a Anular e lança só o que falta (pelo botão Incluir). Anulação a mais numa NE: **Cancelar Item** na linha e
+  inclusão do valor certo. Detacustos só nos itens sem centro de custo. No Contratos, saldo menor que o valor a anular
+  (parte já anulada antes): pergunta e anula o saldo.
 - 1.3.0 — débito por NE (ISS, GRU de fatura ou outro valor que já saiu do empenho): marcador **debitar** na linha da
   NE do cartão, com o valor; sai da anulação no SIAFI (ASP003) e da anulação da NE no Contratos, e o despacho final ganha
   a linha "Débito (ISS/GRU de fatura/outro)".
