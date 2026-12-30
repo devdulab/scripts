@@ -220,6 +220,16 @@
   abas na lateral, marca e atualização automática. Emissão e reforço de SF no SIAFI e despacho de devolução no SEI.
 
 ## Prestação de Contas Suprimento
+- 1.5.7 — período de aplicação que termina no ano seguinte (ex.: janeiro/2027 num SF de 2026): o Detacustos usa o último
+  mês do exercício do SF (12/2026), que é o que o SIAFI aceita; o despacho continua com o mês do fim do período.
+- 1.5.6 — relacionamento com a PCO: quando as linhas da mesma NE (e da mesma categoria) não cobrem a anulação, completa
+  com as linhas das outras NEs da janela, inclusive de material permanente (antes, essas eram puladas e dava erro).
+- 1.5.5 — saldo diferente do valor a anular no Contratos: anula o saldo todo sem uma segunda pergunta (a pergunta da
+  1.5.3 podia fechar sozinha e a NE ficava sem anular); o cartão mostra o saldo anulado.
+- 1.5.4 — relacionamento da Despesa a Anular com a PCO: o script lê todas as linhas da janela (parava na primeira linha
+  que faltasse), pula caixinha desabilitada e, se ainda não cobrir, a mensagem lista as linhas vistas.
+- 1.5.3 — anulação no Contratos: saldo **maior** que o valor a anular (empenho com saldo além da concessão) não dá mais
+  erro; o script pergunta e anula o saldo todo. O despacho mostra o valor anulado de fato.
 - 1.5.2 — correção: SF com os Outros Lançamentos já completos parava com "Botão desabilitado: abaDespesaAnularId" (a
   aba já estava aberta).
 - 1.5.1 — o botão **Gerar despachos no SEI** pergunta se gera o despacho dos processos com NE não anulada no Contratos.

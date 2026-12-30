@@ -279,8 +279,9 @@ incluído no processo do SEI.
 6. **Gerar despachos no SEI**: o despacho final vai para o bloco de assinatura da Config.
 
 **Cuidados:**
-- A NE só é anulada se o saldo no Contratos for igual ao valor a anular. Saldo menor (parte já anulada antes no
-  Contratos): o script pergunta e anula o saldo. Saldo maior: erro, confira.
+- A NE é anulada direto quando o saldo no Contratos é igual ao valor a anular. Saldo diferente (maior: o empenho tem
+  saldo além da concessão; menor: parte já foi anulada antes): o script anula o saldo todo e mostra a diferença no log
+  e no cartão. O despacho leva o valor anulado de fato.
 - Anulação da NE que não deu certo no Contratos: **Gerar despachos no SEI** pergunta se gera assim mesmo (ou, no
   cartão, o link **gerar sem a anulação**); o despacho sai com o que já existe; a linha "Anulação de Empenhos" leva só as NEs anuladas (**esperar a anulação** desfaz).
 - SF que já tem lançamentos (detalhamento ou anulação feitos pela metade): o script lança só o que falta. Se a Despesa a
